@@ -60,9 +60,10 @@ Você pode visualizar os tópicos `orders` e `payments` e as mensagens trafegada
 ```
 .
 ├── docker-compose.yml
-├── order-service/
-├── payment-service/
-└── notification-service/
+├── notification-service
+├── order-service
+├── payment-service
+└── README.md
 ```
 
 ## 📄 Licença
