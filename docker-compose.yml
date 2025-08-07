@@ -1,31 +1,36 @@
 services:
+  # Serviço do Zookeeper, necessário para o Kafka funcionar
   zookeeper:
-    image: confluentinc/cp-zookeeper:7.5.0
+    image: confluentinc/cp-zookeeper:7.5.0  # Imagem oficial do Zookeeper da Confluent
     environment:
-      ZOOKEEPER_CLIENT_PORT: 2181
-      ZOOKEEPER_TICK_TIME: 2000
+      ZOOKEEPER_CLIENT_PORT: 2181           # Porta padrão para comunicação entre clientes e o Zookeeper
+      ZOOKEEPER_TICK_TIME: 2000             # Intervalo básico de tempo usado pelo Zookeeper (em milissegundos)
 
+  # Serviço do Apache Kafka
   kafka:
-    image: confluentinc/cp-kafka:7.5.0
+    image: confluentinc/cp-kafka:7.5.0      # Imagem oficial do Kafka da Confluent
     ports:
-      - "29092:29092"
+      - "29092:29092"                       # Mapeamento de porta externa (localhost) para acessar o Kafka
     depends_on:
-      - zookeeper
+      - zookeeper                           # Kafka depende do Zookeeper para iniciar
     environment:
-      KAFKA_BROKER_ID: 1
-      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_BROKER_ID: 1                    # ID único do broker Kafka
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181  # Endereço do Zookeeper interno na rede Docker
       KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
       KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,PLAINTEXT_HOST://0.0.0.0:29092
+        # Define os listeners para comunicação interna (dentro da rede Docker) e externa (localhost)
       KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,PLAINTEXT_HOST://localhost:29092
-      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
-      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+        # Define como os consumidores/produtores vão se conectar ao broker (nomes resolvíveis dentro/fora do container)
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT  # Define qual listener os brokers usarão para se comunicar entre si
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1    # Fator de replicação para o tópico de offsets (usado em ambiente single-broker)
 
+  # Serviço Redpanda Console (UI para monitorar Kafka)
   redpanda-console:
-    image: docker.redpanda.com/redpandadata/console:latest
-    container_name: redpanda-console
+    image: docker.redpanda.com/redpandadata/console:latest  # Imagem oficial do console do Redpanda
+    container_name: redpanda-console                        # Nome fixo para o container
     ports:
-      - "8081:8080"
+      - "8081:8080"             # Mapeia porta 8080 do container para 8081 na máquina local (acesso via navegador)
     environment:
-      - KAFKA_BROKERS=kafka:9092
+      - KAFKA_BROKERS=kafka:9092   # Define o endereço do broker Kafka para que o console possa se conectar
     depends_on:
-      - kafka
+      - kafka                      # Aguarda o Kafka estar pronto antes de iniciar o console
