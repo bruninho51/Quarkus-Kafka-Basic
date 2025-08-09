@@ -1,6 +1,7 @@
 # Microsserviços com Quarkus e Apache Kafka
 
 Este projeto demonstra uma arquitetura básica de microsserviços baseada em eventos, utilizando o Apache Kafka como broker de mensageria, com serviços implementados em Quarkus. O Redpanda Console é usado como interface de observabilidade para os tópicos Kafka.
+Também aplicamos técnicas de resiliência com o SmallRye Fault Tolerance para aumentar a estabilidade e a tolerância a falhas.
 
 ## 🔧 Tecnologias Utilizadas
 
@@ -10,6 +11,7 @@ Este projeto demonstra uma arquitetura básica de microsserviços baseada em eve
 - Redpanda Console
 - Docker / Docker Compose
 - Gradle
+- Smallrye Fault Tolerance
 
 ## 📦 Estrutura dos Microsserviços
 
@@ -60,6 +62,7 @@ Você pode visualizar os tópicos `orders` e `payments` e as mensagens trafegada
 ```
 .
 ├── docker-compose.yml
+├── docs
 ├── notification-service
 ├── order-service
 ├── payment-service

@@ -1,0 +1,22 @@
+@startuml Fluxo
+title Fluxo de Mensageria - Kafka + Quarkus + Redpanda Console
+
+actor Cliente
+participant "OrderService" as OS
+participant "Kafka (Redpanda)" as K
+participant "PaymentService" as PS
+participant "NotificationService" as NS
+participant "Redpanda Console" as RC
+
+Cliente -> OS: Criar pedido
+OS -> K: Publica evento "order-created"
+RC <- K: Exibe evento no tópico "orders"
+
+PS -> K: Consome evento "order-created"
+PS -> K: Publica evento "payment-processed"
+RC <- K: Exibe evento no tópico "payments"
+
+NS -> K: Consome evento "payment-processed"
+NS -> Cliente: Envia notificação de pagamento
+
+@enduml

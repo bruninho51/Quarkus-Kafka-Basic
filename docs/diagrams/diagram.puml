@@ -1,0 +1,21 @@
+@startuml Diagram
+skinparam componentStyle rectangle
+
+title Arquitetura de Microsserviços com Kafka e Quarkus
+
+actor "Cliente (API)" as Client
+
+package "Microsserviços" {
+    [OrderService] --> [Kafka Topic: orders]
+    [PaymentService] --> [Kafka Topic: payments]
+    [Kafka Topic: orders] --> [PaymentService]
+    [Kafka Topic: payments] --> [NotificationService]
+}
+
+Client --> [OrderService] : POST /orders
+
+note right of [Kafka Topic: payments]
+  Observação em tempo real via Redpanda Console
+end note
+
+@enduml
